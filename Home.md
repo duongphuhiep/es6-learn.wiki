@@ -1,3 +1,7 @@
+**Disclaimation**
+
+I don't intent to repeat all new ES6 feature here. It is my personal learning. I only note some of features that I DON'T KNOW or confuse about..
+
 # Arrow
 ```js
 // Expression bodies
@@ -146,5 +150,30 @@ let arr = [1, 2, 3, 4, 5];
 let sum = 0;
 for (let v of arr) {
   sum += v;
+}
+```
+
+# Generator
+
+Generators give you lazy evaluation. You use them by iterating over them, either explicitly with 'for' or implicitly by passing it to any function or construct that iterates. You can think of generators as returning multiple items, as if they return a list, but instead of returning them all at once they return them one-by-one, and the generator function is paused until the next item is requested.
+
+Generators are good for calculating large sets of results (in particular calculations involving loops themselves) where you don't know if you are going to need all results, or where you don't want to allocate the memory for all results at the same time. Or for situations where the generator uses another generator, or consumes some other resource, and it's more convenient if that happened as late as possible.
+
+Another use for generators (that is really the same) is to replace callbacks with iteration. In some situations you want a function to do a lot of work and occasionally report back to the caller. Traditionally you'd use a callback function for this. You pass this callback to the work-function and it would periodically call this callback. The generator approach is that the work-function (now a generator) knows nothing about the callback, and merely yields whenever it wants to report something. The caller, instead of writing a separate callback and passing that to the work-function, does all the reporting work in a little 'for' loop around the generator.
+
+For example, say you wrote a 'filesystem search' program. You could perform the search in its entirety, collect the results and then display them one at a time. All of the results would have to be collected before you showed the first, and all of the results would be in memory at the same time. Or you could display the results while you find them, which would be more memory efficient and much friendlier towards the user. The latter could be done by passing the result-printing function to the filesystem-search function, or it could be done by just making the search function a generator and iterating over the result.
+
+Source: http://stackoverflow.com/a/102632/347051
+
+```js
+function* range(start, end, step) {
+	while (start < end) {
+		yield start;
+		start += step;
+	}
+}
+
+for (let i of range(0, 10, 2)) {
+	console.log(i);
 }
 ```
