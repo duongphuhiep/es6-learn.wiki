@@ -177,3 +177,32 @@ for (let i of range(0, 10, 2)) {
 	console.log(i);
 }
 ```
+
+# Proxying
+
+```js
+let target = {
+    foo: "Welcome, foo"
+}
+let proxy = new Proxy(target, {
+    get (receiver, name) {
+       //if original receiver has the property, returns its original value, 
+       //otherwise invent the value of this new property 
+       return name in receiver ? receiver[name] : `Hello, ${name}`
+    }
+})
+proxy.foo   === "Welcome, foo"
+proxy.world === "Hello, world"
+```
+Proxying a function object
+```js
+var target = function () { return 'I am the target'; };
+var handler = {
+  apply: function (receiver, ...args) {
+    return 'I am the proxy';
+  }
+};
+
+var p = new Proxy(target, handler);
+p() === 'I am the proxy';
+```
