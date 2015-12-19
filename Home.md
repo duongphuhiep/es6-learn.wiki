@@ -28,7 +28,7 @@ let pi = () => 3.1415;
 # Enhanced Object Literals
 bring object literals and class declarations closer together:
 * setting the prototype at construction
-* shorthand for foo: foo assignments
+* shorthand for `foo: foo` assignments
 * defining methods
 * making super calls
 * computing property names with expressions
@@ -64,3 +64,52 @@ let s2 = `this is
 string.`
 ```
 
+# Destructuring
+Allows binding arrays and objects with fail-soft. For convenient function parameters
+```js
+//Destructured assignment
+
+let [one, two] = [1, 2];
+console.log(one, two); //1 2
+
+var list = [ 1, 2, 3 ];
+var [ a, , b ] = list;
+[ b, a ] = [ a, b ];
+console.log(a, b); //3 1
+
+// Fail-soft destructuring
+var [a] = [];
+a === undefined;
+
+// Fail-soft destructuring with defaults
+var [a = 1] = [];
+a === 1;
+
+//binding
+
+//let {three, four} = getObjectWithThreeAndFourProperties();
+let {three, four} = {three: 3, four:  4};
+console.log(three, four); //3 4
+
+//binding with defaults
+
+let {three, four=5} = {three: 3};
+console.log(three, four); //3 5
+```
+
+Parameter context matching
+
+```js
+function f ([ name, val ]) {
+    console.log(name, val)
+}
+function g ({ name: n, val: v }) {
+    console.log(n, v)
+}
+function h ({ name, val }) {
+    console.log(name, val)
+}
+f([ "bar", 42 ])
+g({ name: "foo", val:  7 })
+h({ name: "bar", val: 42 })
+```
