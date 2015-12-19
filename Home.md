@@ -47,3 +47,20 @@ var obj = {
     [ 'prop_' + (() => 42)() ]: 42
 };
 ```
+
+# Template Strings
+```js
+// String interpolation
+let person = {name: 'John Smith'};
+let tpl = `My name is ${person.name}.`;
+
+// Basic literal string creation
+// double/single quote is normal character
+let s1 = `first line"\n"second line`
+
+// Multiline strings
+let s2 = `this is
+ a multiline
+string.`
+```
+
