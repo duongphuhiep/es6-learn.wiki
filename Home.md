@@ -1,7 +1,6 @@
 # Arrow
-```
+```js
 // Expression bodies
-
 let arr = [1, 9, 8, 4];
 var arr1 = arr.map(v => v + 1); //2,10,9,5
 var arr2 = arr.map((v, i) => v + i); //1,10,10,7
@@ -24,4 +23,27 @@ var bob = {
 let square = x => x * x;
 let add = (a, b) => a + b;
 let pi = () => 3.1415;
+```
+
+# Enhanced Object Literals
+bring object literals and class declarations closer together:
+* setting the prototype at construction
+* shorthand for foo: foo assignments
+* defining methods
+* making super calls
+* computing property names with expressions
+```js
+var obj = {
+    // __proto__
+    __proto__: theProtoObj,
+    // Shorthand for ‘handler: handler’
+    handler,
+    // Methods
+    toString() {
+     // Super calls
+     return "d " + super.toString();
+    },
+    // Computed (dynamic) property names
+    [ 'prop_' + (() => 42)() ]: 42
+};
 ```
