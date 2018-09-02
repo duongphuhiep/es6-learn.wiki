@@ -206,3 +206,37 @@ var handler = {
 var p = new Proxy(target, handler);
 p() === 'I am the proxy';
 ```
+# Operators tricks
+
+[source](https://medium.com/devblogcamp/hacking-javascript-with-operators-31bdf808289)
+
+## Short-circuit evaluation
+```
+if (canBuy) {
+ buy(); //return "Buy"
+}
+// you can code like this
+canBuy && buy(); //return "Buy"
+```
+
+## Converting to boolean using !! operator
+```
+function setCanPrint(quantity) {
+  return !!quantity;
+}
+console.log(setCanPrint(1)); // true
+console.log(setCanPrint(undefined)); // false
+```
+
+## + operator to convert a string to number
+```
+console.log(+'123'); // 123
+console.log(+'12a'); // NaN
+console.log(+new Date()) // 1491563677307
+```
+
+## Default values using || operator
+If the first parameter returns false the second one will be used as a default value
+
+
+
